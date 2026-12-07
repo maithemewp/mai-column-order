@@ -1,5 +1,8 @@
 ## Changelog
 
+### 0.2.1 (2026-12-07)
+* Changed: Updated the plugin updater to version 6.0.
+
 ### 0.2.0 (2026-10-17)
 * Changed: Requires WordPress 7.0+ and PHP 8.2+.
 * Changed: Rebuilt the PHP as namespaced classes (`Mai\ColumnOrder\`) with strict types, loaded by the Composer autoloader.
