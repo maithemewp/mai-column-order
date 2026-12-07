@@ -6,7 +6,7 @@ namespace Mai\ColumnOrder;
 
 defined( 'ABSPATH' ) || exit;
 
-use YahnisElsts\PluginUpdateChecker\v5\PucFactory;
+use YahnisElsts\PluginUpdateChecker\v6\PucFactory;
 
 /**
  * Updates come from GitHub releases and tags. PUC checks the latest release,
