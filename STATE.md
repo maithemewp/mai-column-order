@@ -7,7 +7,7 @@ The fleet "current and consistent" pass is on develop, not released:
 - config.platform.php pinned to 8.2, matching the Requires PHP header.
 - PHPStan level 5 with `composer stan`, phpstan.neon.dist, a 3-error baseline and the shared phpstan.yml workflow.
 - .distignore and .gitattributes are the fleet exclusion list, byte-identical to mai-accordion's.
-- UI checked on maidemoimport.test: the Columns control shows, saved markup carries `is-reversed-direction-on-mobile` and `--order-mobile`, blocks stay valid after reload, and at 400px the front end shows `column-reverse` and the mobile order.
+- UI checked on the local Mai Engine test site: the Columns control shows, saved markup carries `is-reversed-direction-on-mobile` and `--order-mobile`, blocks stay valid after reload, and at 400px the front end shows `column-reverse` and the mobile order.
 
 ## Next
 - Release when Mike says so (Changed: rebuilt with @wordpress/scripts 37). CHANGES.md has no entry for it yet.
@@ -17,10 +17,10 @@ The fleet "current and consistent" pass is on develop, not released:
 Nothing.
 
 ## Verify
-- `zsh /Users/jivedig/Plugins/.agents/audit.sh mai-column-order` prints only the name, plus the npm and Dependabot lines wp-scripts 37 pins.
+- `zsh ~/Plugins/.agents/audit.sh mai-column-order` prints only the name, plus the npm and Dependabot lines wp-scripts 37 pins.
 - `npm audit --omit=dev` shows 0 vulnerabilities.
 - `php vendor/bin/deployable-guard check --root=.` prints OK.
-- `zsh /Users/jivedig/Plugins/.agents/stan-baseline.sh mai-column-order check` passes.
+- `zsh ~/Plugins/.agents/stan-baseline.sh mai-column-order check` passes.
 - GitHub Actions on develop: Deployable check and PHPStan green.
 - Smoke test (headless Playwright, on a local site with the plugin): Columns shows "Reverse direction on mobile", Column shows "Order on mobile", saved markup carries the class and `--order-mobile`, and at 400px wide the front end shows `column-reverse` and the order.
 
