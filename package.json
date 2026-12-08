@@ -15,7 +15,7 @@
 		"start": "wp-scripts start"
 	},
 	"devDependencies": {
-		"@wordpress/scripts": "^36.1.0",
+		"@wordpress/scripts": "^37.3.0",
 		"webpack-remove-empty-scripts": "^1.1.1"
 	},
 	"overrides": {
