@@ -24,8 +24,10 @@
 /.githooks/
 /STATE.md
 /TODO.md
+/HANDOFF.md
 /AGENTS.md
 /CLAUDE.md
 /docs/
+/src/js/
 /.agents/
 /.claude/

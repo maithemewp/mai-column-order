@@ -33,8 +33,10 @@
 /.githooks                     export-ignore
 /STATE.md                      export-ignore
 /TODO.md                       export-ignore
+/HANDOFF.md                    export-ignore
 /AGENTS.md                     export-ignore
 /CLAUDE.md                     export-ignore
 /docs                          export-ignore
+/src/js                        export-ignore
 /.agents                       export-ignore
 /.claude                       export-ignore
