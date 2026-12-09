@@ -1,5 +1,8 @@
 ## Changelog
 
+### 0.2.2 (2026-12-09)
+* Changed: [Developers] Plugin updates no longer download development files.
+
 ### 0.2.1 (2026-12-07)
 * Changed: Updated the plugin updater to version 6.0.
 

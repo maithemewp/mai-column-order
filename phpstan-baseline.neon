@@ -1,0 +1,7 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Constant MAI_COLUMN_ORDER_DIR not found\.$#'
+			identifier: constant.notFound
+			count: 3
+			path: inc/classes/Assets.php

@@ -1,0 +1,44 @@
+name: PHPStan
+
+# Static analysis for a plugin. The plugin's phpstan.neon.dist sets the level
+# and paths, and its phpstan-baseline.neon holds the errors that were there on
+# day one, so only new errors fail this job. PHPStan reads the PHP version to
+# analyse for from config.platform.php in composer.json, which matches the
+# plugin's Requires PHP header. The runner uses a newer PHP so dependencies
+# locked for any supported floor can load.
+#
+# Copy this file as-is into .github/workflows/phpstan.yml. Never hand-edit it.
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  phpstan:
+    name: PHPStan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+      # Some plugins require private maithemewp packages. Those repos carry a
+      # COMPOSER_GITHUB_TOKEN secret, and Composer only gets it when it is set.
+      - name: Install dependencies
+        env:
+          COMPOSER_GITHUB_TOKEN: ${{ secrets.COMPOSER_GITHUB_TOKEN }}
+        run: |
+          if [ -n "$COMPOSER_GITHUB_TOKEN" ]; then
+            export COMPOSER_AUTH="{\"github-oauth\":{\"github.com\":\"$COMPOSER_GITHUB_TOKEN\"}}"
+          fi
+          composer install --no-interaction --no-progress --no-scripts
+      # Composer stops a script after 300 seconds by default. A cold run on a
+      # large plugin can take longer.
+      - name: Analyse
+        env:
+          COMPOSER_PROCESS_TIMEOUT: 0
+        run: composer stan -- --no-progress --error-format=github
