@@ -17,10 +17,8 @@ The fleet "current and consistent" pass is on develop, not released:
 Nothing.
 
 ## Verify
-- `zsh ~/Plugins/.agents/audit.sh mai-column-order` prints only the name, plus the npm and Dependabot lines wp-scripts 37 pins.
 - `npm audit --omit=dev` shows 0 vulnerabilities.
 - `php vendor/bin/deployable-guard check --root=.` prints OK.
-- `zsh ~/Plugins/.agents/stan-baseline.sh mai-column-order check` passes.
 - GitHub Actions on develop: Deployable check and PHPStan green.
 - Smoke test (headless Playwright, on a local site with the plugin): Columns shows "Reverse direction on mobile", Column shows "Order on mobile", saved markup carries the class and `--order-mobile`, and at 400px wide the front end shows `column-reverse` and the order.
 
