@@ -15,3 +15,5 @@ Adds mobile ordering controls to core/columns and core/column. No blocks of its 
 ## Dev tooling
 - npm audit findings are build-only. `npm audit --omit=dev` must stay at 0.
 - Remaining dev findings are handled with `overrides` in package.json, same approach as stretchy-pants-grid-gallery.
+
+Follow the `mai-plugin-conventions` skill for layout, shared files and how the plugin is checked.
