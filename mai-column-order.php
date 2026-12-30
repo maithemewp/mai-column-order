@@ -16,6 +16,16 @@ declare( strict_types=1 );
 
 defined( 'ABSPATH' ) || exit;
 
+if (
+	is_readable( __DIR__ . '/php-guard.php' )
+	&& ! ( require __DIR__ . '/php-guard.php' )(
+		'8.2',
+		'Mai Column Order'
+	)
+) {
+	return;
+}
+
 define( 'MAI_COLUMN_ORDER_FILE', __FILE__ );
 define( 'MAI_COLUMN_ORDER_DIR', plugin_dir_path( __FILE__ ) );
 
