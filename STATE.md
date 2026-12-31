@@ -1,8 +1,10 @@
 # State
-Updated: 2026-12-08 by Claude Opus 5.5
+Updated: 2026-12-30 by Claude (Opus 5.6)
 
 ## Now
-The fleet "current and consistent" pass is on develop, not released:
+0.2.3 is released (tag `0.2.3`): on PHP older than 8.2 the plugin turns itself off with a Dashboard notice instead of a fatal. Build tools moved to @wordpress/scripts 38.0.1, and the rebuild left build/ unchanged. No local site links the plugin, so it had no smoke test.
+
+The fleet "current and consistent" pass shipped in 0.2.2:
 - @wordpress/scripts 36.1 to 37.3, then npm audit fix. The rebuild left build/ byte-identical.
 - config.platform.php pinned to 8.2, matching the Requires PHP header.
 - PHPStan level 5 with `composer stan`, phpstan.neon.dist, a 3-error baseline and the shared phpstan.yml workflow.
@@ -10,7 +12,6 @@ The fleet "current and consistent" pass is on develop, not released:
 - UI checked on the local Mai Engine test site: the Columns control shows, saved markup carries `is-reversed-direction-on-mobile` and `--order-mobile`, blocks stay valid after reload, and at 400px the front end shows `column-reverse` and the mobile order.
 
 ## Next
-- Release when Mike says so (Changed: rebuilt with @wordpress/scripts 37). CHANGES.md has no entry for it yet.
 - Dependabot alerts left after the push are the dev-only ones wp-scripts 37 pins (glob, minimatch via markdownlint-cli and npm-packlist). They clear when wp-scripts moves off them.
 
 ## Blocked / waiting on
